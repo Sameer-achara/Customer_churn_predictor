@@ -1,11 +1,13 @@
 import pickle
 from pathlib import Path
+import os
 
 import pandas as pd
 import streamlit as st
 
 THRESHOLD = 0.4
-MODEL_PATH = Path(__file__).resolve().parent / "model.pkl"
+BASE_DIR = Path(os.path.dirname(os.path.abspath(__file__)))
+MODEL_PATH = BASE_DIR / "model.pkl"
 
 st.set_page_config(page_title="Telecom Churn Predictor",page_icon="📉", layout="centered")
 st.title("Telecom Churn Predictor")
@@ -60,8 +62,8 @@ if st.button("Predict Churn", type="primary"):
 
         st.metric("Churn Probability", f"{prob:.2%}")
         if pred == 1:
-            st.error(f"High Churn Risk 🚨 / 🔴(Threshold >= {THRESHOLD})")
+            st.error(f"High Churn Risk 🚨 (Threshold >= {THRESHOLD})")
         else:
-            st.success(f"Low Churn Risk 🟢 / ✅(Threshold < {THRESHOLD})")
+            st.success(f"Low Churn Risk 🟢 (Threshold < {THRESHOLD})")
     except Exception as e:
         st.error(f"Prediction error (columns/order check karo): {e}")
